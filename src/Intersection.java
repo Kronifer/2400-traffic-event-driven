@@ -26,7 +26,7 @@ public class Intersection {
     }
 
     public void addCarToQueue(Car c) {
-        if(c.getIsArterial()) {
+        if (c.getIsArterial()) {
             this.arterialQueue.add(c);
         } else {
             this.sideQueue.add(c);
@@ -38,18 +38,20 @@ public class Intersection {
     }
 
     private void handleIntersectionState() {
-        switch(this.currentState) {
+        switch (this.currentState) {
             case IntersectionState.ARTERIAL_OPEN:
-                if(this.intersectionTimer == this.arterialDuration) {
+                if (this.intersectionTimer == this.arterialDuration) {
                     this.intersectionTimer = 0;
-                    System.out.printf("t=%d: Intersection %d switched to Side\n", this.currentTick, this.intersectionNumber);
+                    System.out.printf("t=%d: Intersection %d switched to Side\n", this.currentTick,
+                            this.intersectionNumber);
                     this.currentState = IntersectionState.SIDE_OPEN;
                 }
                 break;
             case IntersectionState.SIDE_OPEN:
-                if(this.intersectionTimer == this.sideDuration) {
+                if (this.intersectionTimer == this.sideDuration) {
                     this.intersectionTimer = 0;
-                    System.out.printf("t=%d: Intersection %d switched to Arterial\n", this.currentTick, this.intersectionNumber);
+                    System.out.printf("t=%d: Intersection %d switched to Arterial\n", this.currentTick,
+                            this.intersectionNumber);
                     this.currentState = IntersectionState.ARTERIAL_OPEN;
                 }
                 break;
@@ -57,11 +59,11 @@ public class Intersection {
     }
 
     private Car handleIntersectionQueue() {
-        switch(this.currentState) {
+        switch (this.currentState) {
             case IntersectionState.ARTERIAL_OPEN:
-                if(!this.arterialQueue.isEmpty()) {
+                if (!this.arterialQueue.isEmpty()) {
                     Car arterialCar = this.arterialQueue.peek();
-                    if(arterialCar.getTurnLeftAt() == this.intersectionNumber) {
+                    if (arterialCar.getTurnLeftAt() == this.intersectionNumber) {
                         arterialCar.setNextDestination(-1);
                         arterialCar.setTimeExited(this.currentTick);
                         arterialCar.setIntersectionExited(this.intersectionNumber);
@@ -69,17 +71,18 @@ public class Intersection {
                     }
                     arterialCar.setNextDestination(this.intersectionNumber + 1);
                     return this.arterialQueue.poll();
-                } else if(!this.sideQueue.isEmpty()) {
-                    if(this.sideQueue.peek().getTurningFromSide()) {
-                        this.sideQueue.peek().setNextDestination(this.intersectionNumber+1);
+                } else if (!this.sideQueue.isEmpty()) {
+                    if (this.sideQueue.peek().getTurningFromSide()) {
+                        this.sideQueue.peek().setNextDestination(this.intersectionNumber + 1);
                         return this.sideQueue.poll();
                     }
                 }
                 break;
             case IntersectionState.SIDE_OPEN:
-                if(!this.sideQueue.isEmpty()) {
-                    this.sideQueue.peek().setNextDestination(this.sideQueue.peek().getTurningFromSide() ? this.intersectionNumber+1 : -1);
-                    if(!this.sideQueue.peek().getTurningFromSide()) {
+                if (!this.sideQueue.isEmpty()) {
+                    this.sideQueue.peek().setNextDestination(
+                            this.sideQueue.peek().getTurningFromSide() ? this.intersectionNumber + 1 : -1);
+                    if (!this.sideQueue.peek().getTurningFromSide()) {
                         this.sideQueue.peek().setTimeExited(this.currentTick);
                     }
                     return this.sideQueue.poll();
@@ -94,7 +97,7 @@ public class Intersection {
         Car c = this.handleIntersectionQueue();
         this.intersectionTimer++;
         this.currentTick++;
-        while(!carBuffer.isEmpty()) {
+        while (!carBuffer.isEmpty()) {
             this.addCarToQueue(carBuffer.remove(0));
         }
         return c;
