@@ -129,7 +129,7 @@ public class Main {
             System.out.println("ERROR: CAR FILE NOT FOUND.");
             System.exit(1);
         } catch (ArrayIndexOutOfBoundsException e) {
-            System.out.println("ERROR: MALFORMED CAR FILE.");
+            System.out.println("ERROR: MALFORMED CAR FILE. (" + e.getMessage() + ")");
             System.exit(1);
         } catch (NumberFormatException e) {
             System.out.println("ERROR: MALFORMED CAR FILE.");

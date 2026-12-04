@@ -20,7 +20,7 @@ public class Car implements Comparable<Car> {
         this.originallyTurningFromSide = turningFromSide;
         this.timeExited = -1;
         this.enteringAt = enteringAt;
-        this.intersectionEntered = enteringAt == 0 ? 1 : enteringAt;
+        this.intersectionEntered = enteringAt;
         this.turnLeftAt = turnLeftAt;
     }
 
