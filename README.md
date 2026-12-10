@@ -112,3 +112,6 @@ An example output file will look like:
 10,2,2,5,10
 36,0,9,3,12
 ```
+
+### Analysis File
+Analysis is in the ANALYSIS.html file. The file was generated using RStudio.
